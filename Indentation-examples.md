@@ -1,7 +1,7 @@
 ## Metadata examples
 
 For most macros/functions, adding `:style/indent n` as usual will suffice.
-formatting-stack will understand it (translating it for cljfmt, provided the spec is simply a number),
+formatting-stack will understand it (translating it for cljfmt, provided the spec is simply a number, or the special value `:defn`),
 and any spec-compliant editor will understand it too.
 
 ```clojure
@@ -21,7 +21,11 @@ By default, `:block` indentation is assumed for cljfmt (see its README or [these
   ...)
 ```
 
-As said, formatting-stack can only translate simple, single-digit specs like `{:style/indent 1}` for cljfmt.
+As said, formatting-stack can only translate (from CIDER format to cljfmt format):
+
+* simple, single-digit specs like `{:style/indent 1}`
+* the special value `:defn`: `{:style/indent :defn}`.
+
 If you need anything more complex, use `:style.cljfmt/indent`. The values will be passed verbatim to cljfmt.
 
 ```clojure
