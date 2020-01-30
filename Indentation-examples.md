@@ -47,7 +47,7 @@ If you want to avoid the situation where you have to author complex indentation 
 
 As mentioned, you should favor metadata over config. Anyway, the config format is simply a map of symbols to specs:
 
-```
+```clj
 '{fulcro-spec.core/assertions {:style/indent 0
                                :style.cljfmt/type :inner}}
 ```
