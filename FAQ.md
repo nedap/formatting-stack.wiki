@@ -26,7 +26,7 @@ There are various approaches that work:
 * Don't use `defrecord`, favoring `reify` and metadata-based protocols extension instead
   * [utils.modular](https://github.com/nedap/utils.modular) abstracts over the latter.
 
-In our experience, `reify` / `utils.modular` are rock-solid approaches. Internally, formatting-stack uses `utils.modular`, and developing formatting-stack itself is 100% free of this nuisance, even we use protocols extensively.
+In our experience, `reify` / `utils.modular` are rock-solid approaches. Internally, formatting-stack uses `utils.modular`, and developing formatting-stack itself is 100% free of this nuisance, even when we use protocols extensively.
 
 ## I don't like this indentation
 
