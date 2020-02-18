@@ -1,22 +1,41 @@
+## My IDE/editor doesn't automatically pick up formatting-stack's changes, giving me an annoying prompt
+
+Fix on Emacs: `(global-auto-revert-mode t)`
+
+## `formatting-stack.core/format!` is not formatting files I expected to be formatted
+
+* By default, `format!` will only process files that are in your Git staging area. This is for safety, and other reasons hinted at the README.
+
+As a tip, generally it can be good practice to carefully pay attention to what is in the staging area, and what not. Else it's unlikely that the Git commits we deliver will be atomic, and meaningful.
+
+Of course, you are free to build your own 'stack' of defaults, supplying `strategies` that will format more files per invocation.
+
+## I'm seeing `No implementation of method:` errors in my application code
+
+[Eastwood](https://github.com/jonase/eastwood) and [refactor-nrepl](https://github.com/clojure-emacs/refactor-nrepl) achieve their accuracy via [tools.analyzer](https://github.com/clojure/tools.analyzer.jvm), which works by performing `eval`uation of code.
+
+It is a [known problem](https://github.com/clojure/tools.namespace/tree/bb9d7a1e98cc5a1ff53107966c96af6886eb0f5b#warnings-for-protocols) that evaluating protocols and defrecords in an unlucky order can cause `No implementation of method:` errors.
+
+However this problem can be addressed!
+
+There are various approaches that work:
+
+* move protocols to a different source path, that is seldom reloaded
+  * if you use tools.namespace.repl, exclude this source path from your `refresh-dirs`
+* move protocols to a different project/repo, that is never reloaded at all
+* Don't use `defrecord`, favoring `reify` and metadata-based protocols extension instead
+  * [utils.modular](https://github.com/nedap/utils.modular) abstracts over the latter.
+
+In our experience, `reify` / `utils.modular` are rock-solid approaches. Internally, formatting-stack uses `utils.modular`, and developing formatting-stack itself is 100% free of this nuisance, even we use protocols extensively.
+
 ## I don't like this indentation!
 
-**formatting-stack** doesn't introduce any creative formatting: it merely applies cljfmt,
+Genereally, **formatting-stack** doesn't introduce any creative formatting: it merely applies cljfmt,
 which in turn follows quite closely the [Clojure Style Guide](https://github.com/bbatsov/clojure-style-guide).
 
 It's obviously a good goal to adhere to standards and majorities.
-
-Also, when it comes to formatting it's worth considering that you might be wrong:
-
-> Who knows everything? -[Rich Hickey](https://github.com/matthiasn/talk-transcripts/commit/b3a1cdbb7480787d182d91b5d6921f7b9bc479ce#diff-7d9f1a837de37c2fa535dc0fd101220fR463)
-
-All IDEs/editors have quirks. It's very easy to get attached to them,
-and retrofit those quirks into made-up rules that only make sense to you (or a minority).
 
 If you're unfamiliar with the traditional Lisp indentation, as standardized by cljfmt/clojure-style-guide,
 you'll likely end up finding that having fine-grained rules which distinguish macro and function indentation
 in fact makes code more readable. It's just so useful to distinguish between functions and macros at a glance!
 
-
-## My IDE/editor doesn't automatically pick up formatting-stack's changes, giving me an annoying prompt
-
-Fix on Emacs: `(global-auto-revert-mode t)`
