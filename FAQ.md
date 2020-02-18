@@ -28,7 +28,7 @@ There are various approaches that work:
 
 In our experience, `reify` / `utils.modular` are rock-solid approaches. Internally, formatting-stack uses `utils.modular`, and developing formatting-stack itself is 100% free of this nuisance, even we use protocols extensively.
 
-## I don't like this indentation!
+## I don't like this indentation
 
 Genereally, **formatting-stack** doesn't introduce any creative formatting: it merely applies cljfmt,
 which in turn follows quite closely the [Clojure Style Guide](https://github.com/bbatsov/clojure-style-guide).
@@ -37,5 +37,10 @@ It's obviously a good goal to adhere to standards and majorities.
 
 If you're unfamiliar with the traditional Lisp indentation, as standardized by cljfmt/clojure-style-guide,
 you'll likely end up finding that having fine-grained rules which distinguish macro and function indentation
-in fact makes code more readable. It's just so useful to distinguish between functions and macros at a glance!
+in fact makes code more readable
 
+It is frequently useful to be able to distinguish between functions and macro at a glance, particularly when performing code reviews.
+
+## I disagree with a certain linter
+
+You are free to configure them (e.g. change max column count from 130 to 80) or completely remove them.
