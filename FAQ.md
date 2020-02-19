@@ -4,7 +4,7 @@ Fix on Emacs: `(global-auto-revert-mode t)`
 
 ## `formatting-stack.core/format!` is not formatting files I expected to be formatted
 
-* By default, `format!` will only process files that are in your Git staging area. This is for safety, and other reasons hinted at the README.
+By default, `format!` will only process files that are in your Git staging area. This is for safety, and other reasons hinted at the README.
 
 As a tip, generally it can be good practice to carefully pay attention to what is in the staging area, and what not. Else it's unlikely that the Git commits we deliver will be atomic, and meaningful.
 
