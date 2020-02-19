@@ -25,7 +25,7 @@ There are various approaches that work:
 * move protocols to a different source path, that is seldom reloaded
   * if you use tools.namespace.repl, exclude this source path from your `refresh-dirs`
 * move protocols to a different project/repo, that is never reloaded at all
-* Don't use `defrecord`, favoring `reify` and metadata-based protocols extension instead
+* Don't use `defrecord`, favoring `reify` and metadata-based protocol extension instead
   * [utils.modular](https://github.com/nedap/utils.modular) abstracts over the latter.
 
 In our experience, `reify` / `utils.modular` are rock-solid approaches. Internally, formatting-stack uses `utils.modular`, and developing formatting-stack itself is 100% free of this nuisance, even when we use protocols extensively.
