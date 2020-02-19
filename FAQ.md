@@ -47,7 +47,7 @@ It's useful to be able to distinguish between functions and macro at a glance, p
 
 You are free to configure them (e.g. change max column count from 130 to 80) or completely remove them.
 
-## How to create custom defaults that I can reuse, in my many projects?
+## How to create custom defaults that I can reuse in multiple projects?
 
 If you have multiple projects where you want to use formatting-stack, and also need to tweak the default stack, you can:
 
