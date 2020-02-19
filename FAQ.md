@@ -1,3 +1,20 @@
+## How fast is formatting-stack?
+
+* Formatting is generally ultra-fast
+  * Performed fully in parallel, without spinning extra JVMs etc
+  * Notable exception: `clean-ns`, which uses [refactor-nrepl](https://github.com/clojure-emacs/refactor-nrepl), which in turn performs `eval`
+    * slower, and cannot be performed in parallel
+    * `eval` (particularly in its [tools.analyzer](https://github.com/clojure/tools.analyzer.jvm) version) isn't exactly fast, so there's no way around it.
+* Linting is generally very fast
+  * e.g. JVM clj-kondo is just as fast as its GraalVM counterpart, because formatting-stack never spins up JVMs.
+  * Notable exception: Eastwood, which also is `eval`-based
+
+Very importantly, formatting-stack default behavior is to perform all work **in the background**, so that your REPL is never blocked.
+
+Still it can be slightly frustrating that the slowest linter (Eastwood) causes the rest of the linters' output to not be printed immediately.
+
+You are free to remove the slower components, for somewhat repl-friendlier usage. You could leave them only for when formatting a Git branch (`formatting-stack.branch-formatter` ns) or your whole project (`formatting-stack.project-formatter` ns).
+
 ## My IDE/editor doesn't automatically pick up formatting-stack's changes, giving me an annoying prompt
 
 Fix on Emacs: `(global-auto-revert-mode t)`
