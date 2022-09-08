@@ -28,7 +28,7 @@ See also: [branch-formatter](https://github.com/nedap/formatting-stack/blob/mast
 
 ## I'm seeing `No implementation of method:` errors in my application code
 
-[Eastwood](https://github.com/jonase/eastwood) and [refactor-nrepl](https://github.com/clojure-emacs/refactor-nrepl) achieve their accuracy via [tools.analyzer](https://github.com/clojure/tools.analyzer.jvm), which works by performing `eval`uation of code.
+[Eastwood](https://github.com/jonase/eastwood) achieves it's accuracy via [tools.analyzer](https://github.com/clojure/tools.analyzer.jvm), which works by performing `eval`uation of code.
 
 It is a [known problem](https://github.com/clojure/tools.namespace/tree/bb9d7a1e98cc5a1ff53107966c96af6886eb0f5b#warnings-for-protocols) that evaluating protocols and defrecords in an unlucky order can cause `No implementation of method:` errors.
 
