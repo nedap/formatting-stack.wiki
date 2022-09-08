@@ -2,12 +2,9 @@
 
 * Formatting is generally ultra-fast
   * Performed fully in parallel, without spinning extra JVMs etc
-  * Notable exception: `clean-ns`, which uses [refactor-nrepl](https://github.com/clojure-emacs/refactor-nrepl), which in turn performs `eval`
-    * slower, and cannot be performed in parallel
-    * `eval` (particularly in its [tools.analyzer](https://github.com/clojure/tools.analyzer.jvm) version) isn't exactly fast, so there's no way around it.
 * Linting is generally very fast
   * e.g. JVM clj-kondo is just as fast as its GraalVM counterpart, because formatting-stack never spins up JVMs.
-  * Notable exception: Eastwood, which also is `eval`-based
+  * Notable exception: Eastwood, which is `eval`-based
 
 Very importantly, formatting-stack default behavior is to perform all work **in the background**, so that your REPL is never blocked.
 
